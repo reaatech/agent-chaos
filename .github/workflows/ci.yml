@@ -33,8 +33,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm format:check
-      - name: Fetch changeset base
-        run: git fetch --no-tags origin main
       - name: Validate changesets
         run: pnpm exec changeset status --since=origin/main --allow-no-changes
 
