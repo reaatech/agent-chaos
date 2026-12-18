@@ -132,7 +132,7 @@ This example demonstrates how to [description].
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22.18+
 - pnpm 9+
 
 ## Setup

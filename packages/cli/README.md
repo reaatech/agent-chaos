@@ -59,19 +59,19 @@ Copies a built-in template from `@reaatech/agent-chaos-scenarios/templates/` to 
 agent-chaos generate <type> [--output <dir>]
 ```
 
-| Option | Description |
-|--------|-------------|
+| Option               | Description                     |
+| -------------------- | ------------------------------- |
 | `-o, --output <dir>` | Output directory (default: `.`) |
 
 Available template types:
 
-| Type | Description |
-|------|-------------|
+| Type                  | Description                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
 | `network-degradation` | Latency (exponential 1–30s, 15%), timeout (5s, 5%), rate limit (60s, 5%) + webSearch/database overrides |
-| `provider-outage` | Timeout 1s at 50%, rate limit 300s at 30% |
-| `rate-limit-storm` | Cascading rate limits + burst latency + `api.*` override |
-| `token-exhaustion` | Token limit (trigger after 5 calls) + stale context |
-| `contradiction` | Contradictory data across weather, stock, and database tools |
+| `provider-outage`     | Timeout 1s at 50%, rate limit 300s at 30%                                                               |
+| `rate-limit-storm`    | Cascading rate limits + burst latency + `api.*` override                                                |
+| `token-exhaustion`    | Token limit (trigger after 5 calls) + stale context                                                     |
+| `contradiction`       | Contradictory data across weather, stock, and database tools                                            |
 
 ### `validate`
 
@@ -91,8 +91,8 @@ Loads a scenario, registers it with the chaos engine, and runs 10 sample tool ca
 agent-chaos run <scenario> [--watch]
 ```
 
-| Option | Description |
-|--------|-------------|
+| Option        | Description                                            |
+| ------------- | ------------------------------------------------------ |
 | `-w, --watch` | Watch the file for changes and hot-reload the scenario |
 
 The run command prints each tool call's pass/fail status and a summary with total calls, faults injected, registered injectors, and loaded scenarios.
@@ -107,12 +107,12 @@ import {
   validateCommand,
   generateCommand,
   initCommand,
-} from "@reaatech/agent-chaos-cli";
+} from '@reaatech/agent-chaos-cli';
 
 await initCommand();
-await generateCommand("network-degradation", { output: "./scenarios" });
-await validateCommand("./scenarios/network-degradation.yaml");
-await runCommand("./scenarios/network-degradation.yaml", { watch: true });
+await generateCommand('network-degradation', { output: './scenarios' });
+await validateCommand('./scenarios/network-degradation.yaml');
+await runCommand('./scenarios/network-degradation.yaml', { watch: true });
 ```
 
 ### Function Signatures

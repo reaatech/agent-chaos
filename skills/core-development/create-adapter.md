@@ -147,7 +147,7 @@ export class LangChainAdapter extends BaseAdapter {
     const adapter = this;
     StructuredTool.prototype._call = async function wrappedCall(
       arg: unknown,
-      config?: { runName?: string }
+      config?: { runName?: string },
     ) {
       const toolName = this.name;
 
@@ -453,7 +453,7 @@ export class GenericAdapter extends BaseAdapter {
 
     globalThis.fetch = async function wrappedFetch(
       input: string | URL | Request,
-      init?: RequestInit
+      init?: RequestInit,
     ) {
       const url = typeof input === 'string' ? input : input.toString();
 
@@ -534,7 +534,7 @@ import type { ChaosEngine } from '@reaatech/agent-chaos-core';
 export function createAdapter(
   framework: string,
   engine: ChaosEngine,
-  options: Record<string, unknown> = {}
+  options: Record<string, unknown> = {},
 ) {
   switch (framework) {
     case 'langchain':

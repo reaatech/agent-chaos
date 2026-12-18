@@ -92,7 +92,7 @@ async function createRelease(options: ReleaseOptions) {
     if (generateNotes) {
       releaseNotes = execSync(
         `gh api repos/{owner}/{repo}/releases/generate-notes -f tag_name=${normalizedVersion} --jq .body`,
-        { encoding: 'utf8' }
+        { encoding: 'utf8' },
       );
     }
 
@@ -101,7 +101,7 @@ async function createRelease(options: ReleaseOptions) {
     writeFileSync(
       releaseNotesPath,
       releaseNotes ||
-        `# Release ${normalizedVersion}\n\nRelease notes will be generated automatically.`
+        `# Release ${normalizedVersion}\n\nRelease notes will be generated automatically.`,
     );
 
     // 5. Create GitHub release
@@ -144,7 +144,7 @@ async function createRelease(options: ReleaseOptions) {
 
     console.log(`✅ Release ${normalizedVersion} created successfully!`);
     console.log(
-      `🔗 View release: https://github.com/reaatech/agent-chaos/releases/tag/${normalizedVersion}`
+      `🔗 View release: https://github.com/reaatech/agent-chaos/releases/tag/${normalizedVersion}`,
     );
   } catch (error) {
     console.error('❌ Release creation failed:', error instanceof Error ? error.message : error);

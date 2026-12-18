@@ -66,7 +66,7 @@ export interface IntegrationTestEnvironment {
 }
 
 export async function setupIntegrationTest(
-  scenarios?: Scenario[]
+  scenarios?: Scenario[],
 ): Promise<IntegrationTestEnvironment> {
   // Create engine with injectors
   const engine = createChaosEngine({
@@ -529,14 +529,14 @@ targets:
     // Create multiple scenario files
     await fs.writeFile(
       path.join(tempDir, 'scenario1.yaml'),
-      'name: scenario1\ntargets:\n  - selector: "*"\n    faults:\n      - type: latency\n        config: { minDelay: 100, maxDelay: 200 }'
+      'name: scenario1\ntargets:\n  - selector: "*"\n    faults:\n      - type: latency\n        config: { minDelay: 100, maxDelay: 200 }',
     );
     await fs.writeFile(
       path.join(tempDir, 'scenario2.json'),
       JSON.stringify({
         name: 'scenario2',
         targets: [{ selector: '*', faults: [{ type: 'timeout', config: { timeout: 5000 } }] }],
-      })
+      }),
     );
 
     const scenarios = await loader.loadAll(tempDir);

@@ -31,14 +31,14 @@ pnpm add @reaatech/agent-chaos-scenarios
 ## Quick Start
 
 ```typescript
-import { createScenarioLoader, SchemaValidator } from "@reaatech/agent-chaos-scenarios";
+import { createScenarioLoader, SchemaValidator } from '@reaatech/agent-chaos-scenarios';
 
 // Load a single scenario from YAML
 const loader = createScenarioLoader();
-const scenario = await loader.load("./scenarios/network-degradation.yaml");
+const scenario = await loader.load('./scenarios/network-degradation.yaml');
 
 // Load all scenarios in a directory (skips invalid files)
-const allScenarios = await loader.loadAll("./scenarios/");
+const allScenarios = await loader.loadAll('./scenarios/');
 
 // Validate a scenario programmatically
 const validator = new SchemaValidator();
@@ -61,14 +61,14 @@ Loads, parses, caches, validates, and watches chaos scenarios.
 class ScenarioLoader {
   constructor(options?: ScenarioLoaderOptions);
 
-  load(filePath: string): Promise<Scenario>;                       // Load single scenario (cached)
-  loadAll(directoryPath: string): Promise<Scenario[]>;              // Load all supported files in directory
-  validate(scenario: Scenario, filePath?: string): Promise<void>;   // Validate against JSON Schema
-  watch(filePath: string): void;                                    // Start watching for file changes
-  unwatch(filePath?: string): void;                                 // Stop watching (all if no argument)
-  onReload(callback: (scenario: Scenario) => void): () => void;     // Register reload listener; returns unbind
-  clearCache(): void;                                               // Clear all cached scenarios
-  getLoadedScenarios(): Scenario[];                                 // Return all cached scenarios
+  load(filePath: string): Promise<Scenario>; // Load single scenario (cached)
+  loadAll(directoryPath: string): Promise<Scenario[]>; // Load all supported files in directory
+  validate(scenario: Scenario, filePath?: string): Promise<void>; // Validate against JSON Schema
+  watch(filePath: string): void; // Start watching for file changes
+  unwatch(filePath?: string): void; // Stop watching (all if no argument)
+  onReload(callback: (scenario: Scenario) => void): () => void; // Register reload listener; returns unbind
+  clearCache(): void; // Clear all cached scenarios
+  getLoadedScenarios(): Scenario[]; // Return all cached scenarios
 }
 
 function createScenarioLoader(options?: ScenarioLoaderOptions): ScenarioLoader;
@@ -76,11 +76,11 @@ function createScenarioLoader(options?: ScenarioLoaderOptions): ScenarioLoader;
 
 #### `ScenarioLoaderOptions`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `formats` | `("yaml" \| "json")[]` | `["yaml", "json"]` | Supported file formats |
-| `validation` | `boolean` | `true` | Enable/disable schema validation |
-| `schemaPath` | `string` | built-in schema | Path to a custom JSON Schema file |
+| Property     | Type                   | Default            | Description                       |
+| ------------ | ---------------------- | ------------------ | --------------------------------- |
+| `formats`    | `("yaml" \| "json")[]` | `["yaml", "json"]` | Supported file formats            |
+| `validation` | `boolean`              | `true`             | Enable/disable schema validation  |
+| `schemaPath` | `string`               | built-in schema    | Path to a custom JSON Schema file |
 
 ### `SchemaValidator` (class)
 
@@ -88,18 +88,18 @@ Validates scenarios against the built-in JSON Schema (Draft 07).
 
 ```typescript
 class SchemaValidator {
-  constructor(schemaPath?: string);  // default: built-in ./schemas/scenario-schema.json
+  constructor(schemaPath?: string); // default: built-in ./schemas/scenario-schema.json
 
-  validate(scenario: Scenario): Promise<ValidationResult>;            // Validate a Scenario object
-  validateFile(content: string, format: "yaml" | "json"): Promise<ValidationResult>;  // Validate raw file content
+  validate(scenario: Scenario): Promise<ValidationResult>; // Validate a Scenario object
+  validateFile(content: string, format: 'yaml' | 'json'): Promise<ValidationResult>; // Validate raw file content
 }
 
 interface ValidationResult {
   valid: boolean;
   errors?: Array<{
-    path: string;      // JSON path to the error (e.g. "/targets/0/faults/0/config/minDelay")
-    message: string;   // Human-readable message
-    keyword: string;   // JSON Schema keyword that failed
+    path: string; // JSON path to the error (e.g. "/targets/0/faults/0/config/minDelay")
+    message: string; // Human-readable message
+    keyword: string; // JSON Schema keyword that failed
   }>;
 }
 ```
@@ -108,11 +108,11 @@ interface ValidationResult {
 
 Typed errors for precise error handling:
 
-| Class | Extends | Properties | When |
-|-------|---------|------------|------|
-| `ScenarioLoadError` | `Error` | `filePath` | Missing file, circular extends, max depth exceeded |
-| `ScenarioParseError` | `Error` | `filePath` | Invalid YAML or JSON syntax |
-| `ScenarioValidationError` | `Error` | `filePath`, `messages[]`, `details?` | Schema validation failure |
+| Class                     | Extends | Properties                           | When                                               |
+| ------------------------- | ------- | ------------------------------------ | -------------------------------------------------- |
+| `ScenarioLoadError`       | `Error` | `filePath`                           | Missing file, circular extends, max depth exceeded |
+| `ScenarioParseError`      | `Error` | `filePath`                           | Invalid YAML or JSON syntax                        |
+| `ScenarioValidationError` | `Error` | `filePath`, `messages[]`, `details?` | Schema validation failure                          |
 
 ## Scenario Composition
 
@@ -132,13 +132,13 @@ targets:
           timeout: 5000
 ```
 
-| Rule | Behavior |
-|------|----------|
-| **Max depth** | 20 levels of `extends` |
-| **Circular detection** | Built-in; throws `ScenarioLoadError` with the full chain path |
-| **Target merging** | Child targets with same selector **replace** parent targets |
-| **Override merging** | Child overrides with same selector **replace** parent overrides |
-| **Defaults merging** | Child defaults override parent defaults; unmatched parent defaults are preserved |
+| Rule                   | Behavior                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| **Max depth**          | 20 levels of `extends`                                                           |
+| **Circular detection** | Built-in; throws `ScenarioLoadError` with the full chain path                    |
+| **Target merging**     | Child targets with same selector **replace** parent targets                      |
+| **Override merging**   | Child overrides with same selector **replace** parent overrides                  |
+| **Defaults merging**   | Child defaults override parent defaults; unmatched parent defaults are preserved |
 
 ## Hot Reloading
 
@@ -147,11 +147,11 @@ Watch a scenario file and respond to changes in real time:
 ```typescript
 const loader = createScenarioLoader();
 
-await loader.load("./scenarios/my-scenario.yaml");
+await loader.load('./scenarios/my-scenario.yaml');
 
-loader.watch("./scenarios/my-scenario.yaml");
+loader.watch('./scenarios/my-scenario.yaml');
 loader.onReload((reloaded) => {
-  console.log("Scenario reloaded:", reloaded.name);
+  console.log('Scenario reloaded:', reloaded.name);
   engine.unloadScenario(oldName);
   engine.loadScenario(reloaded);
 });
@@ -168,20 +168,20 @@ loader.unwatch(); // Stop all watchers
 
 Five pre-built scenario templates ship with this package:
 
-| Template | Package Path |
-|----------|-------------|
+| Template              | Package Path                                                         |
+| --------------------- | -------------------------------------------------------------------- |
 | `network-degradation` | `@reaatech/agent-chaos-scenarios/templates/network-degradation.yaml` |
-| `provider-outage` | `@reaatech/agent-chaos-scenarios/templates/provider-outage.yaml` |
-| `rate-limit-storm` | `@reaatech/agent-chaos-scenarios/templates/rate-limit-storm.yaml` |
-| `token-exhaustion` | `@reaatech/agent-chaos-scenarios/templates/token-exhaustion.yaml` |
-| `contradiction` | `@reaatech/agent-chaos-scenarios/templates/contradiction.yaml` |
+| `provider-outage`     | `@reaatech/agent-chaos-scenarios/templates/provider-outage.yaml`     |
+| `rate-limit-storm`    | `@reaatech/agent-chaos-scenarios/templates/rate-limit-storm.yaml`    |
+| `token-exhaustion`    | `@reaatech/agent-chaos-scenarios/templates/token-exhaustion.yaml`    |
+| `contradiction`       | `@reaatech/agent-chaos-scenarios/templates/contradiction.yaml`       |
 
 Resolve templates programmatically:
 
 ```typescript
-import { createRequire } from "node:module";
+import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const path = require.resolve("@reaatech/agent-chaos-scenarios/templates/network-degradation.yaml");
+const path = require.resolve('@reaatech/agent-chaos-scenarios/templates/network-degradation.yaml');
 ```
 
 ## JSON Schema
@@ -200,7 +200,7 @@ The built-in Draft 07 schema validates:
 Use a custom schema:
 
 ```typescript
-const validator = new SchemaValidator("./path/to/my-schema.json");
+const validator = new SchemaValidator('./path/to/my-schema.json');
 ```
 
 ## Related Packages

@@ -6,14 +6,14 @@
 
 name: Rate Limit Storm Scenario
 description: Simulates aggressive rate limiting across all tools
-version: '1.0.0'
+version: "1.0.0"
 
 # Global probability applies to faults that do not specify their own.
 defaults:
   probability: 0.4
 
 targets:
-  - selector: '*'
+  - selector: "*"
     faults:
       # Short retry (1s) — 50% chance. Tests fast backoff.
       - type: rateLimit
@@ -39,12 +39,12 @@ targets:
 
 # API-namespaced tools get an even more aggressive rate limit override.
 overrides:
-  - selector: 'api.*'
+  - selector: "api.*"
     faults:
       - type: rateLimit
         config:
           retryAfter: 300
-          message: 'API quota exceeded. Try again later.'
+          message: "API quota exceeded. Try again later."
           includeHeaders: true
         probability: 0.6
 

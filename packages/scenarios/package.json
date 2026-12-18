@@ -22,7 +22,7 @@
     "agent"
   ],
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.18.0"
   },
   "publishConfig": {
     "access": "public"
@@ -38,14 +38,13 @@
       "require": "./dist/index.cjs"
     },
     "./package.json": "./package.json",
-    "./templates/*": "./src/templates/*"
+    "./templates/*": "./dist/templates/*"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "prepublishOnly": "pnpm build",
-    "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --shims --clean && node -e \"require('fs').cpSync('src/schemas', 'dist/schemas', {recursive:true})\"",
+    "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --shims --clean && node -e \"const fs=require('fs');fs.cpSync('src/schemas','dist/schemas',{recursive:true});fs.cpSync('src/templates','dist/templates',{recursive:true})\"",
     "build:watch": "tsup src/index.ts --format esm,cjs --dts --sourcemap --shims --watch",
     "dev": "pnpm build:watch",
     "test": "vitest run --passWithNoTests",
@@ -55,14 +54,14 @@
   "dependencies": {
     "@reaatech/agent-chaos-core": "workspace:*",
     "ajv": "^8.20.0",
-    "ajv-formats": "^2.1.1",
-    "yaml": "^2.8.4"
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "tsup": "^9.0.0",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
   }
 }

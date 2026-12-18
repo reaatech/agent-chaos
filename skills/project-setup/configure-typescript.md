@@ -7,7 +7,7 @@ Set up TypeScript with strict mode across all packages in the monorepo. This ski
 ## Prerequisites
 
 - Monorepo initialized (run `init-monorepo` first)
-- Node.js 20+ LTS installed
+- Node.js 22.18+ installed
 - pnpm 9+ installed
 
 ## Input Parameters
