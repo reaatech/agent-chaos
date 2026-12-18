@@ -5,7 +5,7 @@
 
 name: Network Degradation Scenario
 description: Simulates various network-related failures for testing agent resilience
-version: '1.0.0'
+version: "1.0.0"
 
 # Global defaults applied to all faults that do not specify their own value.
 defaults:
@@ -15,7 +15,7 @@ defaults:
 # When a child scenario extends this one and specifies the same selector,
 # the child's target completely replaces the parent's target for that selector.
 targets:
-  - selector: '*' # Applies to ALL tools
+  - selector: "*" # Applies to ALL tools
     faults:
       # Artificial delays with exponential distribution (more small values, occasional spikes).
       - type: latency
@@ -42,7 +42,7 @@ targets:
 # Unlike targets, overrides ADD to the faults list rather than replacing.
 # Priority field controls evaluation order (higher = first, default 100).
 overrides:
-  - selector: 'webSearch'
+  - selector: "webSearch"
     faults:
       - type: malformedOutput
         config:
@@ -52,7 +52,7 @@ overrides:
             - missingFields # Required fields omitted
         probability: 0.1
 
-  - selector: 'database.*'
+  - selector: "database.*"
     faults:
       - type: partialFailure
         config:
@@ -68,4 +68,4 @@ metadata:
     - network
     - degradation
     - testing
-  createdAt: '2026-04-21T00:00:00.000Z'
+  createdAt: "2026-04-21T00:00:00.000Z"

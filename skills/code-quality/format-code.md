@@ -85,7 +85,7 @@ async function runFormatCode(options: FormatOptions) {
   command += ' ' + filePatterns.join(' ');
 
   console.log(
-    `🎨 Running Prettier${check ? ' (check mode)' : write ? ' (writing changes)' : ' (list different)'}...`
+    `🎨 Running Prettier${check ? ' (check mode)' : write ? ' (writing changes)' : ' (list different)'}...`,
   );
 
   try {

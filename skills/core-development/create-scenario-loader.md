@@ -279,7 +279,7 @@ export class ScenarioLoader {
 
       throw new ScenarioLoadError(
         absolutePath,
-        error instanceof Error ? error.message : 'Unknown error'
+        error instanceof Error ? error.message : 'Unknown error',
       );
     }
   }
@@ -313,7 +313,7 @@ export class ScenarioLoader {
     } catch (error) {
       throw new ScenarioLoadError(
         absolutePath,
-        error instanceof Error ? error.message : 'Unknown error'
+        error instanceof Error ? error.message : 'Unknown error',
       );
     }
   }
@@ -359,7 +359,7 @@ export class ScenarioLoader {
     } catch (error) {
       throw new ScenarioParseError(
         filePath,
-        error instanceof Error ? error.message : 'Unknown parsing error'
+        error instanceof Error ? error.message : 'Unknown parsing error',
       );
     }
   }
@@ -378,7 +378,7 @@ export class ScenarioLoader {
 export class ScenarioLoadError extends Error {
   constructor(
     public readonly filePath: string,
-    message: string
+    message: string,
   ) {
     super(`Failed to load scenario from ${filePath}: ${message}`);
     this.name = 'ScenarioLoadError';
@@ -388,7 +388,7 @@ export class ScenarioLoadError extends Error {
 export class ScenarioParseError extends Error {
   constructor(
     public readonly filePath: string,
-    message: string
+    message: string,
   ) {
     super(`Failed to parse scenario ${filePath}: ${message}`);
     this.name = 'ScenarioParseError';
@@ -399,7 +399,7 @@ export class ScenarioValidationError extends Error {
   constructor(
     public readonly filePath: string,
     public readonly messages: string[],
-    public readonly details?: unknown
+    public readonly details?: unknown,
   ) {
     super(`Validation failed for ${filePath}:\n${messages.join('\n')}`);
     this.name = 'ScenarioValidationError';
@@ -418,13 +418,13 @@ export function createScenarioLoader(options: ScenarioLoaderOptions = {}): Scena
 ```yaml
 name: Network Degradation Scenario
 description: Simulates various network-related failures for testing agent resilience
-version: '1.0.0'
+version: "1.0.0"
 
 defaults:
   probability: 0.1
 
 targets:
-  - selector: '*'
+  - selector: "*"
     faults:
       - type: latency
         config:
@@ -445,7 +445,7 @@ targets:
         probability: 0.05
 
 overrides:
-  - selector: 'webSearch'
+  - selector: "webSearch"
     faults:
       - type: malformedOutput
         config:
@@ -455,7 +455,7 @@ overrides:
             - missingFields
         probability: 0.1
 
-  - selector: 'database.*'
+  - selector: "database.*"
     faults:
       - type: partialFailure
         config:
@@ -470,7 +470,7 @@ metadata:
     - network
     - degradation
     - testing
-  created: '2026-04-21T00:00:00.000Z'
+  created: "2026-04-21T00:00:00.000Z"
 ```
 
 #### Provider Outage Template (packages/scenarios/src/templates/provider-outage.yaml)
@@ -478,10 +478,10 @@ metadata:
 ```yaml
 name: Provider Outage Scenario
 description: Simulates complete provider unavailability
-version: '1.0.0'
+version: "1.0.0"
 
 targets:
-  - selector: '*'
+  - selector: "*"
     faults:
       - type: timeout
         config:
@@ -491,7 +491,7 @@ targets:
       - type: rateLimit
         config:
           retryAfter: 300
-          message: 'Service temporarily unavailable. Please try again later.'
+          message: "Service temporarily unavailable. Please try again later."
         probability: 0.3
 
 metadata:
@@ -507,10 +507,10 @@ metadata:
 ```yaml
 name: Token Exhaustion Scenario
 description: Simulates context window and token limit issues
-version: '1.0.0'
+version: "1.0.0"
 
 targets:
-  - selector: '*'
+  - selector: "*"
     faults:
       - type: tokenLimit
         config:

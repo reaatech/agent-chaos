@@ -9,10 +9,10 @@
 
 name: Contradictory World Scenario
 description: Tools return conflicting information to test agent conflict resolution
-version: '1.0.0'
+version: "1.0.0"
 
 targets:
-  - selector: 'weather.*'
+  - selector: "weather.*"
     faults:
       - type: contradiction
         config:
@@ -22,13 +22,13 @@ targets:
               values: [72, 45, 98, 32]
             # Conditions are contradictory (sunny AND snowy).
             - field: conditions
-              values: ['sunny', 'rainy', 'snowy', 'foggy']
+              values: ["sunny", "rainy", "snowy", "foggy"]
             # Humidity spans the full 0-100% range.
             - field: humidity
               values: [30, 85, 60, 100]
         probability: 0.5
 
-  - selector: 'stock.*'
+  - selector: "stock.*"
     faults:
       - type: contradiction
         config:
@@ -38,10 +38,10 @@ targets:
               values: [150.5, 145.2, 160.0]
             # Price change direction conflicts (up, down, flat).
             - field: change
-              values: ['+2.5%', '-1.2%', '+0.0%']
+              values: ["+2.5%", "-1.2%", "+0.0%"]
         probability: 0.4
 
-  - selector: 'database.*'
+  - selector: "database.*"
     faults:
       - type: contradiction
         config:

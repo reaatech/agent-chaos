@@ -6,7 +6,7 @@ Initialize a pnpm workspace with Turborepo for the agent-chaos monorepo structur
 
 ## Prerequisites
 
-- Node.js 20+ LTS installed
+- Node.js 22.18+ installed
 - pnpm 9+ installed
 - Empty or new project directory
 

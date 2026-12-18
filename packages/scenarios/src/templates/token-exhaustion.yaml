@@ -9,10 +9,10 @@
 
 name: Token Exhaustion Scenario
 description: Simulates context window and token limit issues
-version: '1.0.0'
+version: "1.0.0"
 
 targets:
-  - selector: '*'
+  - selector: "*"
     faults:
       # Triggers after 5 tool calls, reporting 100 tokens remaining out of 4096.
       - type: tokenLimit

@@ -2,18 +2,23 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
+Security fixes are provided for the latest published release of each `@reaatech/*` package in this repository. Upgrade to the current release before requesting support.
 
 ## Reporting a Vulnerability
 
-Please **do not** report security vulnerabilities through public GitHub issues.
+Do not create public issues for security vulnerabilities. Use [GitHub private vulnerability reporting](https://github.com/reaatech/agent-chaos/security/advisories/new) or email rick@reaatech.com with the affected package/version, reproduction steps, impact, and available mitigations.
 
-Instead, please report them via email to the maintainers. You should receive a response within 48 hours. If the issue is confirmed, a patch will be released as soon as possible depending on complexity.
+Maintainers will coordinate remediation, release, and advisory publication before disclosure. No bug bounty is currently offered.
 
-## Security Considerations
+## Supply Chain
 
-- This library is designed for development and testing environments. It should **not** be used in production without careful consideration.
-- Fault injection can disrupt application behavior. Always run chaos tests in isolated environments.
-- The `SeededRandom` PRNG is deterministic but not cryptographically secure. Do not use it for security-sensitive randomization.
+- Packages are published from GitHub Actions through npm trusted publishing (OIDC). No long-lived npm tokens exist for this repository.
+- CI-published versions carry npm provenance attestations; verify with `npm audit signatures`.
+- CI runs `pnpm audit`, Trivy, and CodeQL on every change.
+
+## Security Model
+
+- agent-chaos is a fault-injection toolkit for development and test environments. Do not enable injection in production traffic without explicit, scoped configuration; injected faults disrupt application behavior by design.
+- Run chaos experiments in isolated environments.
+- The seeded random source is deterministic and not cryptographically secure. Never use it for security-sensitive randomness.
+- Scenario files (YAML/JSON) are trusted input: load only scenarios you control. The CLI validates them against the bundled JSON schema before running.

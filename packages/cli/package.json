@@ -21,7 +21,7 @@
     "agent"
   ],
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.18.0"
   },
   "publishConfig": {
     "access": "public"
@@ -36,13 +36,13 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "prepublishOnly": "pnpm build",
     "build": "tsup src/index.ts --format esm --dts --sourcemap --clean",
     "build:watch": "tsup src/index.ts --format esm --dts --sourcemap --watch",
     "dev": "pnpm build:watch",
@@ -53,14 +53,14 @@
   "dependencies": {
     "@reaatech/agent-chaos-core": "workspace:*",
     "@reaatech/agent-chaos-scenarios": "workspace:*",
-    "commander": "^15.0.0",
-    "chalk": "^6.0.1"
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "tsup": "^9.0.0",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
   }
 }

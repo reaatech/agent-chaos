@@ -68,7 +68,7 @@ Please execute the "create-tutorial" skill with:
 
 Before starting this tutorial, you should:
 
-- [ ] Have Node.js 20+ installed
+- [ ] Have Node.js 22.18+ installed
 - [ ] Have pnpm 9+ installed
 - [ ] Understand [concept]
 - [ ] Complete [previous tutorial]
@@ -160,7 +160,7 @@ engineering for your agent system and run your first fault injection scenario.
 
 ## Prerequisites
 
-- Node.js 20+ and pnpm 9+ installed
+- Node.js 22.18+ and pnpm 12.29+ installed
 - Basic understanding of TypeScript
 - An agent system (we'll use a simple example)
 

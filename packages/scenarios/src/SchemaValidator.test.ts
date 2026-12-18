@@ -31,7 +31,7 @@ describe('SchemaValidator', () => {
       const result = await validator.validate(scenario);
       expect(result.valid).toBe(false);
       expect(result.errors).toBeDefined();
-      expect(result.errors!.length).toBeGreaterThan(0);
+      expect(result.errors?.length).toBeGreaterThan(0);
     });
 
     it('should reject scenario with invalid fault type', async () => {
@@ -51,7 +51,7 @@ describe('SchemaValidator', () => {
       };
       const result = await validator.validate(scenario);
       expect(result.valid).toBe(false);
-      expect(result.errors!.some((e) => e.keyword === 'enum')).toBe(true);
+      expect((result.errors ?? []).some((e) => e.keyword === 'enum')).toBe(true);
     });
 
     it('should reject probability above 1', async () => {
@@ -128,14 +128,14 @@ describe('SchemaValidator', () => {
       const content = '{ bad';
       const result = await validator.validateFile(content, 'yaml');
       expect(result.valid).toBe(false);
-      expect(result.errors!.some((e) => e.keyword === 'parse')).toBe(true);
+      expect((result.errors ?? []).some((e) => e.keyword === 'parse')).toBe(true);
     });
 
     it('should return parse error for invalid json', async () => {
       const content = '{"name": "Test",}';
       const result = await validator.validateFile(content, 'json');
       expect(result.valid).toBe(false);
-      expect(result.errors!.some((e) => e.keyword === 'parse')).toBe(true);
+      expect((result.errors ?? []).some((e) => e.keyword === 'parse')).toBe(true);
     });
   });
 

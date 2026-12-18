@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@reaatech/agent-chaos-core": ["./packages/core/src/index.ts"],
       "@reaatech/agent-chaos-cli": ["./packages/cli/src/index.ts"],

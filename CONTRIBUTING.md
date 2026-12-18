@@ -30,7 +30,7 @@ Please be respectful and inclusive in all interactions. We are committed to prov
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22.18+ and pnpm 12.29+
 - pnpm 9+
 - Git
 

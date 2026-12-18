@@ -7,17 +7,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 env:
-  NODE_VERSION: 22
+  NODE_VERSION: "26"
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       pull-requests: write
       id-token: write
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      publishedPackages: ${{ steps.changesets.outputs['published-packages'] }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -31,29 +38,46 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify pnpm version
+        run: pnpm --version
+
+      - name: Validate changesets
+        run: pnpm exec changeset status
+
       - name: Build packages
         run: pnpm build
 
+      - name: Verify packages
+        run: pnpm lint && pnpm typecheck && pnpm test && pnpm audit --audit-level=low
+
+      # Tokenless: npm trusts this repo + release.yml via GitHub OIDC.
+      # Never add npm token secrets or token-based .npmrc auth here.
       - name: Create release PR or publish to npm
         id: changesets
         uses: changesets/action@v2
         with:
-          publish: pnpm release
-          version: pnpm version-packages
-          commit: 'chore(release): version packages'
-          title: 'chore(release): version packages'
+          github-token: ${{ github.token }}
+          publish-script: pnpm release
+          # Must be ONE package script; the action does not run a shell.
+          version-script: pnpm version-packages:ci
+          commit-message: "chore(release): version packages"
+          pr-title: "chore(release): version packages"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # setup-node's registry-url writes an .npmrc that authenticates via
-          # NODE_AUTH_TOKEN; without it the publish runs anonymously and npm
-          # returns E404 on PUT. NPM_TOKEN is kept for the changesets action's
-          # own .npmrc handling.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
+          PNPM_CONFIG_PROVENANCE: "true"
+
+  mirror-github-packages:
+    name: Mirror release to GitHub Packages
+    if: needs.release.outputs.published == 'true'
+    needs: release
+    uses: ./.github/workflows/github-packages.yml
+    with:
+      packages: ${{ needs.release.outputs.publishedPackages }}
+      dry_run: false
+    permissions:
+      contents: read
+      packages: write

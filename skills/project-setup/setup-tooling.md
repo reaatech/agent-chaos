@@ -8,7 +8,7 @@ Configure ESLint, Prettier, and Husky pre-commit hooks for code quality and cons
 
 - Monorepo initialized (run `init-monorepo` first)
 - TypeScript configured (run `configure-typescript` recommended)
-- Node.js 20+ LTS installed
+- Node.js 22.18+ installed
 - pnpm 9+ installed
 
 ## Input Parameters

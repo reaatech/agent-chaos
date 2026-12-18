@@ -46,12 +46,12 @@ Agent Code
 
 ## Planned Adapters
 
-| Adapter | Framework | Maturity |
-|---------|-----------|----------|
-| **LangChain** | Tool wrapper + callback handler | Planned |
-| **LlamaIndex** | Tool spec wrapping + query engine | Planned |
-| **Vercel AI SDK** | Tool registration wrapping + stream handling | Planned |
-| **Generic / REST** | Custom agent with a tool-call interface | Planned |
+| Adapter            | Framework                                    | Maturity |
+| ------------------ | -------------------------------------------- | -------- |
+| **LangChain**      | Tool wrapper + callback handler              | Planned  |
+| **LlamaIndex**     | Tool spec wrapping + query engine            | Planned  |
+| **Vercel AI SDK**  | Tool registration wrapping + stream handling | Planned  |
+| **Generic / REST** | Custom agent with a tool-call interface      | Planned  |
 
 ## Related Packages
 

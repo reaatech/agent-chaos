@@ -23,7 +23,7 @@
     "testing"
   ],
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.18.0"
   },
   "publishConfig": {
     "access": "public"
@@ -43,7 +43,6 @@
     "dist"
   ],
   "scripts": {
-    "prepublishOnly": "pnpm build",
     "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --clean",
     "build:watch": "tsup src/index.ts --format esm,cjs --dts --sourcemap --watch",
     "dev": "pnpm build:watch",
@@ -52,13 +51,13 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.12"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "tsup": "^9.0.0",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
   }
 }

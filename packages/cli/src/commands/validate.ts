@@ -16,9 +16,9 @@ export async function validateCommand(filePath: string): Promise<void> {
 
   const ext = path.extname(absolutePath).toLowerCase();
 
-  const format: 'yaml' | 'json' =
-    ext === '.yaml' || ext === '.yml' ? 'yaml' : ext === '.json' ? 'json' : null!;
-  if (!format) {
+  const format: 'yaml' | 'json' | null =
+    ext === '.yaml' || ext === '.yml' ? 'yaml' : ext === '.json' ? 'json' : null;
+  if (format === null) {
     throw new Error(`Unsupported file format: ${ext}. Use .yaml, .yml, or .json`);
   }
 

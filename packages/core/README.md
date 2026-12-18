@@ -31,45 +31,45 @@ pnpm add @reaatech/agent-chaos-core
 ## Quick Start
 
 ```typescript
-import { createChaosEngine } from "@reaatech/agent-chaos-core";
+import { createChaosEngine } from '@reaatech/agent-chaos-core';
 
-const engine = createChaosEngine({ mode: "inject" });
+const engine = createChaosEngine({ mode: 'inject' });
 
 engine.loadScenario({
-  name: "network-degradation",
+  name: 'network-degradation',
   targets: [
     {
-      selector: "api.*",
+      selector: 'api.*',
       faults: [
-        { type: "latency", config: { minDelay: 100, maxDelay: 500 }, probability: 0.3 },
-        { type: "timeout", config: { timeout: 3000 }, probability: 0.1 },
+        { type: 'latency', config: { minDelay: 100, maxDelay: 500 }, probability: 0.3 },
+        { type: 'timeout', config: { timeout: 3000 }, probability: 0.1 },
       ],
     },
   ],
 });
 
 const response = await engine.intercept({
-  id: "1",
-  name: "api.search",
-  arguments: { query: "hello" },
+  id: '1',
+  name: 'api.search',
+  arguments: { query: 'hello' },
   timestamp: Date.now(),
 });
 
-console.log(response.error ? `FAULT: ${response.error.code}` : "OK");
+console.log(response.error ? `FAULT: ${response.error.code}` : 'OK');
 ```
 
 ## Engine Modes
 
 The engine operates in one of three modes, switchable at any time:
 
-| Mode | Behavior |
-|------|----------|
-| `"inject"` | Faults are injected based on loaded scenarios (default) |
-| `"passthrough"` | All calls pass through unmodified |
-| `"record"` | Calls pass through but all events are collected via `engine.record()` |
+| Mode            | Behavior                                                              |
+| --------------- | --------------------------------------------------------------------- |
+| `"inject"`      | Faults are injected based on loaded scenarios (default)               |
+| `"passthrough"` | All calls pass through unmodified                                     |
+| `"record"`      | Calls pass through but all events are collected via `engine.record()` |
 
 ```typescript
-engine.setMode("record");
+engine.setMode('record');
 ```
 
 ## Scenario Format
@@ -78,13 +78,13 @@ Scenarios define which tools to target and what faults to inject. Targets use gl
 
 ```typescript
 interface Scenario {
-  name: string;                         // Required unique name
+  name: string; // Required unique name
   description?: string;
-  version?: string;                     // Semver string (e.g. "1.0.0")
-  extends?: string | string[];          // Parent scenario paths (up to 20 levels deep)
+  version?: string; // Semver string (e.g. "1.0.0")
+  extends?: string | string[]; // Parent scenario paths (up to 20 levels deep)
   defaults?: { probability?: number; delay?: number };
-  targets: TargetConfig[];              // Primary fault targets
-  overrides?: OverrideConfig[];         // Additive targets, evaluated by priority
+  targets: TargetConfig[]; // Primary fault targets
+  overrides?: OverrideConfig[]; // Additive targets, evaluated by priority
   metadata?: { author?; tags?; createdAt?; updatedAt? };
 }
 ```
@@ -101,11 +101,17 @@ Factory that returns a `ChaosEngine` pre-registered with all 8 standard injector
 function createChaosEngine(config?: ChaosEngineConfig): ChaosEngine;
 
 interface ChaosEngineConfig {
-  scenarios?: Scenario[];           // Pre-loaded scenarios
-  mode?: EngineMode;                // "inject" (default) | "passthrough" | "record"
-  middlewareTimeout?: number;       // ms, default 30000, 0 = no timeout
-  observability?: { logging?: { level?: "debug" | "info" | "warn" | "error"; format?: "json" | "text"; destination?: string } };
-  randomSource?: RandomSource;      // default: MathRandom
+  scenarios?: Scenario[]; // Pre-loaded scenarios
+  mode?: EngineMode; // "inject" (default) | "passthrough" | "record"
+  middlewareTimeout?: number; // ms, default 30000, 0 = no timeout
+  observability?: {
+    logging?: {
+      level?: 'debug' | 'info' | 'warn' | 'error';
+      format?: 'json' | 'text';
+      destination?: string;
+    };
+  };
+  randomSource?: RandomSource; // default: MathRandom
 }
 ```
 
@@ -119,13 +125,13 @@ class ChaosEngine {
 
   constructor(config?: ChaosEngineConfig);
 
-  loadScenario(scenario: Scenario): void;          // Load a scenario (emits "scenario_loaded" event)
-  unloadScenario(scenarioName: string): void;      // Remove by name
+  loadScenario(scenario: Scenario): void; // Load a scenario (emits "scenario_loaded" event)
+  unloadScenario(scenarioName: string): void; // Remove by name
   setMode(mode: EngineMode): void;
   intercept(call: ToolCall): Promise<ToolResponse>; // Main entry point — process a tool call through middleware
-  registerInjector(injector: Injector): void;       // Register a custom injector
-  record(): ChaosEvent[];                           // Get all recorded events
-  reset(): void;                                    // Clear events, call history, and injector state
+  registerInjector(injector: Injector): void; // Register a custom injector
+  record(): ChaosEvent[]; // Get all recorded events
+  reset(): void; // Clear events, call history, and injector state
 }
 ```
 
@@ -143,7 +149,7 @@ class Middleware {
 }
 
 interface MiddlewareConfig {
-  timeout?: number;        // ms, 0 = no timeout
+  timeout?: number; // ms, 0 = no timeout
   randomSource?: RandomSource;
   logger?: Logger;
 }
@@ -155,7 +161,13 @@ Structured logging with JSON or text output. Writes to `stdout`/`stderr` or a fi
 
 ```typescript
 class Logger {
-  constructor(config?: { logging?: { level?: "debug" | "info" | "warn" | "error"; format?: "json" | "text"; destination?: string } });
+  constructor(config?: {
+    logging?: {
+      level?: 'debug' | 'info' | 'warn' | 'error';
+      format?: 'json' | 'text';
+      destination?: string;
+    };
+  });
 
   debug(message: string, meta?: Record<string, unknown>): void;
   info(message: string, meta?: Record<string, unknown>): void;
@@ -168,13 +180,15 @@ class Logger {
 
 ```typescript
 interface RandomSource {
-  random(): number;  // Returns 0–1
+  random(): number; // Returns 0–1
 }
 
-class MathRandom implements RandomSource { random(): number; }
+class MathRandom implements RandomSource {
+  random(): number;
+}
 class SeededRandom implements RandomSource {
-  constructor(seed: number);  // Mulberry32 PRNG
-  random(): number;           // Deterministic, repeatable
+  constructor(seed: number); // Mulberry32 PRNG
+  random(): number; // Deterministic, repeatable
 }
 ```
 
@@ -184,10 +198,10 @@ The contract for all fault injectors. Implement this to create custom fault type
 
 ```typescript
 interface Injector {
-  readonly type: FaultConfig["type"];
+  readonly type: FaultConfig['type'];
   canInject(fault: FaultConfig, context: InjectionContext): boolean;
   inject(fault: FaultConfig, context: InjectionContext): Promise<InjectionResult>;
-  resetCallCount?(): void;  // Optional — only TokenLimitInjector implements this
+  resetCallCount?(): void; // Optional — only TokenLimitInjector implements this
 }
 
 interface InjectionContext {
@@ -209,45 +223,45 @@ interface InjectionResult {
 
 All eight injectors are registered by default. Each implements the `Injector` interface with a no-arg constructor.
 
-| Class | `type` | Behavior |
-|-------|--------|----------|
-| `LatencyInjector` | `"latency"` | Sleeps for a sampled delay (supports uniform, exponential, normal, and burst distributions) |
-| `TimeoutInjector` | `"timeout"` | Returns a `TIMEOUT` error immediately |
-| `RateLimitInjector` | `"rateLimit"` | Returns a `RATE_LIMIT_EXCEEDED` error with optional retry headers |
-| `TokenLimitInjector` | `"tokenLimit"` | Tracks per-tool call counts; triggers after `triggerAfter` calls |
+| Class                     | `type`              | Behavior                                                                                    |
+| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| `LatencyInjector`         | `"latency"`         | Sleeps for a sampled delay (supports uniform, exponential, normal, and burst distributions) |
+| `TimeoutInjector`         | `"timeout"`         | Returns a `TIMEOUT` error immediately                                                       |
+| `RateLimitInjector`       | `"rateLimit"`       | Returns a `RATE_LIMIT_EXCEEDED` error with optional retry headers                           |
+| `TokenLimitInjector`      | `"tokenLimit"`      | Tracks per-tool call counts; triggers after `triggerAfter` calls                            |
 | `MalformedOutputInjector` | `"malformedOutput"` | Corrupts output (5 patterns: truncated, invalidJson, missingFields, wrongType, extraFields) |
-| `StaleContextInjector` | `"staleContext"` | Returns expired/outdated cached results |
-| `ContradictionInjector` | `"contradiction"` | Returns conflicting values across tool fields |
-| `PartialFailureInjector` | `"partialFailure"` | Probabilistic partial failure with optional degraded results |
+| `StaleContextInjector`    | `"staleContext"`    | Returns expired/outdated cached results                                                     |
+| `ContradictionInjector`   | `"contradiction"`   | Returns conflicting values across tool fields                                               |
+| `PartialFailureInjector`  | `"partialFailure"`  | Probabilistic partial failure with optional degraded results                                |
 
 Create all at once:
 
 ```typescript
-import { createStandardInjectors } from "@reaatech/agent-chaos-core";
+import { createStandardInjectors } from '@reaatech/agent-chaos-core';
 const injectors = createStandardInjectors();
 ```
 
 ### Fault Type Config Shapes
 
-| Fault Type | Required | Optional |
-|------------|----------|----------|
-| `"latency"` | `minDelay`, `maxDelay` | `distribution`: `"uniform"` (default), `"exponential"`, `"normal"`, `"burst"` |
-| `"timeout"` | `timeout` | `message` |
-| `"rateLimit"` | — | `retryAfter` (default: 60), `includeHeaders`, `message` |
-| `"tokenLimit"` | — | `triggerAfter` (default: 1), `remainingTokens` (default: 100), `maxTokens` (default: 4096), `includeSuggestions` |
-| `"malformedOutput"` | — | `patterns[]`: `"truncated"`, `"invalidJson"`, `"missingFields"`, `"wrongType"`, `"extraFields"` |
-| `"staleContext"` | — | `stalenessSeconds` (default: 3600), `markAsFresh` |
-| `"contradiction"` | `conflicts: Array<{ field, values[] }>` | — |
-| `"partialFailure"` | — | `failureRate` (default: 0.5), `errorTypes[]`, `degradedResult` |
+| Fault Type          | Required                                | Optional                                                                                                         |
+| ------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `"latency"`         | `minDelay`, `maxDelay`                  | `distribution`: `"uniform"` (default), `"exponential"`, `"normal"`, `"burst"`                                    |
+| `"timeout"`         | `timeout`                               | `message`                                                                                                        |
+| `"rateLimit"`       | —                                       | `retryAfter` (default: 60), `includeHeaders`, `message`                                                          |
+| `"tokenLimit"`      | —                                       | `triggerAfter` (default: 1), `remainingTokens` (default: 100), `maxTokens` (default: 4096), `includeSuggestions` |
+| `"malformedOutput"` | —                                       | `patterns[]`: `"truncated"`, `"invalidJson"`, `"missingFields"`, `"wrongType"`, `"extraFields"`                  |
+| `"staleContext"`    | —                                       | `stalenessSeconds` (default: 3600), `markAsFresh`                                                                |
+| `"contradiction"`   | `conflicts: Array<{ field, values[] }>` | —                                                                                                                |
+| `"partialFailure"`  | —                                       | `failureRate` (default: 0.5), `errorTypes[]`, `degradedResult`                                                   |
 
 ### Distribution Functions
 
 ```typescript
-type DistributionType = "uniform" | "exponential" | "normal" | "burst";
+type DistributionType = 'uniform' | 'exponential' | 'normal' | 'burst';
 
 function sampleDistribution(
   config: { type: DistributionType; min: number; max: number; threshold?: number },
-  random?: RandomSource
+  random?: RandomSource,
 ): number;
 ```
 
@@ -279,7 +293,7 @@ interface ToolError {
 }
 
 interface ChaosEvent {
-  type: "fault_injected" | "tool_called" | "scenario_loaded" | "scenario_unloaded";
+  type: 'fault_injected' | 'tool_called' | 'scenario_loaded' | 'scenario_unloaded';
   timestamp: number;
   data: Record<string, unknown>;
 }
@@ -290,10 +304,15 @@ interface ChaosEvent {
 ### Custom Injector
 
 ```typescript
-import { Injector, InjectionContext, InjectionResult, FaultConfig } from "@reaatech/agent-chaos-core";
+import {
+  Injector,
+  InjectionContext,
+  InjectionResult,
+  FaultConfig,
+} from '@reaatech/agent-chaos-core';
 
 class CircuitBreakerInjector implements Injector {
-  readonly type = "circuitBreaker" as const;
+  readonly type = 'circuitBreaker' as const;
 
   canInject(_fault: FaultConfig, context: InjectionContext): boolean {
     const failures = context.previousResponses.filter((r) => r.error).length;
@@ -306,11 +325,11 @@ class CircuitBreakerInjector implements Injector {
       shouldInject: true,
       mockResponse: {
         id: crypto.randomUUID(),
-        toolName: "custom",
+        toolName: 'custom',
         result: null,
         duration: 0,
         timestamp: Date.now(),
-        error: { code: "CIRCUIT_OPEN", message: "Circuit breaker is open" },
+        error: { code: 'CIRCUIT_OPEN', message: 'Circuit breaker is open' },
       },
     };
   }
@@ -322,10 +341,10 @@ engine.registerInjector(new CircuitBreakerInjector());
 ### Deterministic Testing
 
 ```typescript
-import { createChaosEngine, SeededRandom } from "@reaatech/agent-chaos-core";
+import { createChaosEngine, SeededRandom } from '@reaatech/agent-chaos-core';
 
 const engine = createChaosEngine({
-  mode: "inject",
+  mode: 'inject',
   randomSource: new SeededRandom(42),
 });
 
