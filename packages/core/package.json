@@ -51,7 +51,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "minimatch": "^11.0.12"
+    "minimatch": "^11.0.18"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
