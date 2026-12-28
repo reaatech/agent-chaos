@@ -40,7 +40,7 @@
     "smoke:packed": "node scripts/smoke-packed.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@types/node": "^26.6.12",
